@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pixel Love — Valentine Game Night</title>
+  <meta name="description" content="A retro 8-bit interactive Valentine's card made with love." />
+
+  <!-- Google Font: Press Start 2P (8-bit style) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet" />
+
+  <!-- Styles -->
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+
+  <!-- ===== BACK BUTTON (global, hidden on Screen 1 & Game Over) ===== -->
+  <button id="btn-back" class="pixel-btn back-btn hidden" aria-label="Go back">
+    ◀ BACK
+  </button>
+
+  <!-- ===== MAIN CONTAINER (device-like frame) ===== -->
+  <div id="app-container" class="device-frame">
+
+    <!-- =============================================
+         SCREEN 1 — HOME / START
+    ============================================== -->
+    <section id="screen-home" class="screen active">
+      <div class="screen-inner center-col">
+        <h1 id="home-title" class="title-lg pixel-glow"></h1>
+        <p id="home-subtitle" class="subtitle"></p>
+        <button id="btn-start" class="pixel-btn pulse"></button>
+      </div>
+    </section>
+
+    <!-- =============================================
+         SCREEN 2 — CHARACTER SELECT
+    ============================================== -->
+    <section id="screen-select" class="screen">
+      <div class="screen-inner center-col">
+        <h2 id="select-title" class="title-md"></h2>
+        <div class="char-row">
+          <!-- Player 1 -->
+          <div class="char-card pixel-border" data-player="1">
+            <img id="p1-img" src="/src/image.png" alt="Player 1" class="char-img" />
+            <span id="p1-name" class="char-name"></span>
+          </div>
+          <!-- Player 2 -->
+          <div class="char-card pixel-border" data-player="2">
+            <img id="p2-img" src="" alt="Player 2" class="char-img" />
+            <span id="p2-name" class="char-name"></span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =============================================
+         SCREEN 3 — ENVELOPE HUB
+    ============================================== -->
+    <section id="screen-envelopes" class="screen">
+      <div class="screen-inner center-col">
+        <h2 id="envelope-title" class="title-md"></h2>
+        <div class="envelope-row">
+          <div class="envelope pixel-border" data-env="1">
+            <div class="env-flap"></div>
+            <span class="env-label">1</span>
+          </div>
+          <div class="envelope pixel-border" data-env="2">
+            <div class="env-flap"></div>
+            <span class="env-label">2</span>
+          </div>
+          <div class="envelope pixel-border" data-env="3">
+            <div class="env-flap"></div>
+            <span class="env-label">3</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =============================================
+         SCREEN 4 — ENVELOPE 1: LOVE LETTER
+    ============================================== -->
+    <section id="screen-letter" class="screen">
+      <div class="screen-inner letter-layout">
+        <!-- Polaroid photo -->
+        <div class="polaroid pixel-border">
+          <img id="letter-photo" src="" alt="Our photo" />
+          <span id="letter-photo-caption" class="polaroid-caption"></span>
+        </div>
+        <!-- Letter content -->
+        <div class="paper-scroll pixel-border">
+          <h3 id="letter-title" class="title-sm"></h3>
+          <p id="letter-body" class="letter-text"></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- =============================================
+         SCREEN 5 — ENVELOPE 2: MEMORIES
+    ============================================== -->
+    <section id="screen-memories" class="screen">
+      <div class="screen-inner center-col">
+        <h2 id="memories-title" class="title-md"></h2>
+        <div id="memories-grid" class="memories-grid">
+          <!-- Photos populated dynamically from config -->
+        </div>
+      </div>
+    </section>
+
+    <!-- =============================================
+         SCREEN 6 — ENVELOPE 3: MUSIC PLAYER
+    ============================================== -->
+    <section id="screen-music" class="screen">
+      <div class="screen-inner center-col">
+        <div class="music-card pixel-border">
+          <img id="music-art" src="" alt="Album Art" class="album-art" />
+          <div class="music-info">
+            <span id="music-song" class="song-title"></span>
+            <span id="music-artist" class="artist-name"></span>
+          </div>
+          <!-- Progress bar (visual only) -->
+          <div class="progress-bar">
+            <div id="progress-fill" class="progress-fill"></div>
+          </div>
+          <!-- Controls -->
+          <div class="music-controls">
+            <button class="ctrl-btn" aria-label="Previous">⏮</button>
+            <button id="btn-play" class="ctrl-btn play-btn" aria-label="Play/Pause">▶</button>
+            <button class="ctrl-btn" aria-label="Next">⏭</button>
+          </div>
+        </div>
+        <button id="btn-music-next" class="pixel-btn next-btn">NEXT ▶</button>
+      </div>
+    </section>
+
+    <!-- =============================================
+         SCREEN 7 — THE PROPOSAL
+    ============================================== -->
+    <section id="screen-proposal" class="screen">
+      <div class="screen-inner center-col">
+        <h2 id="proposal-text" class="title-md proposal-glow"></h2>
+        <div class="proposal-btns">
+          <button id="btn-yes" class="pixel-btn yes-btn"></button>
+          <button id="btn-ofcourse" class="pixel-btn yes-btn"></button>
+          <button id="btn-no" class="pixel-btn no-btn hidden"></button>
+        </div>
+      </div>
+    </section>
+
+    <!-- =============================================
+         SCREEN 8 — SUCCESS / HAPPY ENDING
+    ============================================== -->
+    <section id="screen-success" class="screen">
+      <div class="screen-inner center-col">
+        <div class="hearts-container" id="hearts-container">
+          <!-- Hearts spawned by JS -->
+        </div>
+        <div class="success-cat" id="success-cat">
+          ⠀⠀⠀⠀⠀⠀⠀⠀⠀⢀⡤⢤⣤⡀⠀⢀⣤⢶⠲⢦⡄⠀⠀⠀⠀⠀⠀⠀⠀⠀
+          ⠀⠀⠀⠀⠀⠀⠀⠀⢠⣟⣾⣦⡈⠛⣦⡾⣻⣿⣷⣼⣷⠀⠀⠀⠀⠀⠀⠀⠀⠀
+          ⠀⠀⠀⠀⠀⠀⠀⠀⠀⢿⣟⣿⣷⡶⠬⠉⠾⣿⣿⣿⣿⠀⠀⠀⠀⠀⠀⠀⠀⠀
+          ⠀⠀⠀⠀⠀⠀⠀⠀⠀⠈⠻⣾⣽⢿⣯⣅⣄⣿⣿⣿⠃⠀⠀⠀⠀⠀⠀⠀⠀⠀
+          ⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠈⠻⣷⡈⠻⢿⣿⡿⠋⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
+          ⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠈⢻⣦⡾⠋⠁⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
+          ⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠈⠁⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
+          ⠀⠀⠀⠀⠀⠀⠀⠀⠀⢀⣀⣀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
+          ⠀⣶⠀⠀⠀⠀⠀⠀⣼⡟⠁⢻⡆⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
+          ⠀⣿⠀⠀⠀⠀⠀⣸⡿⠁⠀⡾⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
+          ⠀⣿⠀⠀⠀⠀⢀⣿⠇⠀⡼⠁⠀⠀⠀⠀⠀⣤⠀⠀⢀⣀⡀⠀⠀⣀⣀⡀⠀⠀
+          ⠀⣿⠀⠀⠀⠀⣼⣿⣠⠞⠁⣴⣟⡷⢶⡀⠀⣿⡇⠀⣾⣾⠇⠀⣼⡿⣠⠟⠀⡀
+          ⠀⣿⠀⠀⠀⠔⣿⡟⠀⠀⢸⡿⠡⠷⣼⡧⠴⣿⣧⠀⢸⣿⣀⣰⣿⡏⠀⠀⡴⠃
+          ⠀⣿⠀⠀⠀⠀⣿⣇⠀⢀⡟⢷⣠⡾⠃⠀⠀⢸⣿⠀⡿⠀⠀⠸⣿⡀⣀⠜⠁⡀
+          ⠰⠿⠒⠀⠀⠀⢸⣿⣤⠎⠀⠀⠀⠀⠀⠀⠀⠀⠻⠚⠁⠀⠀⠀⠈⠉⠁⠀⣞⠃
+          ⠀⠀⠀⠀⠀⠀⠀⠉⠁⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠄⠏⠅⠀
+          ⠀⠀⣀⠀⠀⠀⠀⠀⣀⠀⠀⠀⣀⣀⣀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠈⢀⢪⠀⠀
+          ⠀⠸⣿⣆⠀⠀⠀⢠⠇⠀⠀⣴⡏⠀⠀⠙⢦⠀⠀⢰⣿⡏⠀⠠⠁⠄⠐⣼⡇⠀
+          ⠀⠀⠘⣿⣆⠀⢀⡏⠀⠀⢰⣿⠀⠀⠀⠀⠈⣇⠀⢸⣿⡇⠠⠀⠌⠀⠰⠘⡇⠀
+          ⠀⠀⠀⠈⢿⣦⡜⠀⠀⠀⣿⣿⠀⠀⠀⠀⠀⢸⠀⢸⣿⡇⠀⠀⠀⠢⠀⠀⡇⠀
+          ⠀⠀⠀⠀⠈⣿⡇⠀⠀⠀⣿⣿⠀⠀⠀⠀⠀⢸⠀⠸⣿⡇⠀⠀⠀⠘⠀⢀⡇⠀
+          ⠀⠀⠀⠀⠀⣿⡇⠀⠀⠀⠸⣿⡀⠀⠀⠀⠀⢸⠀⠀⢻⣷⡀⠀⠈⠁⢀⡼⠃⠀
+          ⠀⠀⠀⠀⠀⢹⣇⠀⠀⠀⠀⠙⢷⣀⠀⠀⣠⠞⠀⠀⠀⠙⠻⠦⠤⠴⠛⠁⠀⠀
+          ⠀⠀⠀⠀⠀⠈⠁⠀⠀⠀⠀⠀⠀⠉⠉⠉⠁⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
+        </div>
+        <h1 id="success-text" class="title-lg pixel-glow"></h1>
+        <p id="success-subtext" class="subtitle"></p>
+      </div>
+    </section>
+
+    <!-- =============================================
+         SCREEN 9 — GAME OVER
+    ============================================== -->
+    <section id="screen-gameover" class="screen">
+      <div class="screen-inner center-col">
+        <div class="sad-cat" id="sad-cat">😿</div>
+        <h1 id="gameover-text" class="title-lg gameover-glow"></h1>
+        <p id="gameover-subtext" class="subtitle"></p>
+        <div class="gameover-btns">
+          <button id="btn-replay" class="pixel-btn"></button>
+          <button id="btn-gameover-no" class="pixel-btn no-btn"></button>
+        </div>
+        <p id="gameover-secret" class="secret-text hidden"></p>
+      </div>
+    </section>
+
+  </div><!-- /app-container -->
+
+  <!-- Hidden audio element for music player -->
+  <audio id="audio-player" preload="auto"></audio>
+
+  <!-- Scripts: config FIRST, then app logic -->
+  <script src="config.js"></script>
+  <script src="script.js"></script>
+</body>
+
+</html>
